@@ -1,6 +1,7 @@
 from pydantic import BaseModel, EmailStr
 from datetime import datetime
 from typing import Optional
+from enum import IntEnum
 
 
 class UserOut(BaseModel):
@@ -50,3 +51,13 @@ class Token(BaseModel):
 class TokenData(BaseModel):
     id: Optional[int] = None
     email: Optional[str] = None
+
+
+class VoteDirection(IntEnum):
+    downvote = 0
+    upvote = 1
+
+
+class Vote(BaseModel):
+    post_id: int
+    dir: VoteDirection
